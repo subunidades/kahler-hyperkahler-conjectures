@@ -57,6 +57,9 @@ input[type=search]:focus-visible,button:focus-visible,summary:focus-visible{outl
 .rt{color:var(--muted);font-size:.95rem}
 .cp{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);border-radius:999px;color:var(--accent);padding:2px 11px;cursor:pointer;margin-top:4px}
 .pre{white-space:pre-wrap;font-size:.85rem}
+.fi .body{padding-top:12px}
+.fi h2{margin:0 0 4px}
+.row button[hidden]{display:none}
 .why{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 18px;padding:0}
 .why summary{cursor:pointer;padding:12px 16px;font-weight:600}
 .why div{padding:0 16px 14px;max-width:72ch}
@@ -94,7 +97,7 @@ input[type=search]:focus-visible,button:focus-visible,summary:focus-visible{outl
     <div class="chips" id="areas" role="group" aria-label="Filter by area"></div>
     <div class="chips" id="stats" role="group" aria-label="Filter by status"></div>
   </div>
-  <div class="row"><span id="count"></span><span><button id="toggle" type="button">Expand all</button> &nbsp; <button id="reset" type="button">Reset filters</button></span></div>
+  <div class="row"><span id="count"></span><span><button id="fonly" type="button" aria-pressed="false">Formulas only</button> &nbsp; <button id="toggle" type="button">Expand all</button> &nbsp; <button id="reset" type="button">Reset filters</button></span></div>
   <div id="list"></div>
   <p class="foot">Hyperkähler here means compact irreducible holomorphic symplectic unless noted. Proof routes and obstructions are one-line sketches written from memory, not full proofs. Formulas render as MathML in modern browsers.</p>
 </div>
@@ -212,7 +215,7 @@ function fm(i){const f=F[i];if(!f)return"";const k=D[i].s==="proved"?"Proof rout
   return '<p><b>Formulas.</b></p>'+f.t.map(t=>'<div class="fm">'+mt(t)+'</div>').join("")+'<p class="rt"><b>'+k+'</b> '+esc(f.r)+'</p><p class="rt"><b>Quaternions and differentials.</b> '+esc(W[i]||"")+'</p><button class="cp" type="button" data-i="'+i+'">Copy LaTeX</button>'}
 document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const s=F[b.dataset.i].t.join("\n\n");try{navigator.clipboard.writeText(s).then(()=>{b.textContent="Copied"},()=>{b.textContent="Copy blocked"})}catch(x){b.textContent="Copy blocked"}});
 const $=id=>document.getElementById(id);
-let area=null,stat=null,q="";
+let area=null,stat=null,q="",fo=false;
 function chip(txt,on,fn){const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=txt;b.setAttribute("aria-pressed",on);b.onclick=fn;return b}
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 function renderChips(){
@@ -232,6 +235,8 @@ function go(){
   $("count").textContent=L.length+" of "+D.length+" shown";
   if(!L.length){const e=document.createElement("div");e.className="empty";e.textContent="Nothing matches. Clear the search or reset the filters.";list.append(e)}
   L.forEach(d=>{
+    if(fo){const s=document.createElement("section");s.className="item fi";s.style.setProperty("--c",STAT[d.s].color);const i=D.indexOf(d);
+      s.innerHTML='<div class="body"><h2>'+esc(d.n)+'</h2>'+(F[i]?F[i].t.map(t=>'<div class="fm">'+mt(t)+'</div>').join("")+'<button class="cp" type="button" data-i="'+i+'">Copy LaTeX</button>':"")+'</div>';list.append(s);return}
     const el=document.createElement("details");el.className="item";el.style.setProperty("--c",STAT[d.s].color);
     el.innerHTML='<summary><h2>'+esc(d.n)+'</h2><span class="tag">'+STAT[d.s].label+'</span><span class="meta">'+AREAS[d.a]+' · '+esc(d.p)+(d.y!=="—"?' · '+esc(d.y):'')+'</span></summary>'+
       '<div class="body"><p><b>Statement.</b> '+esc(d.st)+'</p><p><b>Status.</b> '+esc(d.note)+'</p>'+fm(D.indexOf(d))+'</div>';
@@ -244,6 +249,7 @@ function go(){
 $("q").oninput=e=>{q=e.target.value;go()};
 $("reset").onclick=()=>{area=null;stat=null;q="";$("q").value="";go()};
 $("toggle").onclick=()=>{const ds=[...document.querySelectorAll("details.item")];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$("toggle").textContent=open?"Collapse all":"Expand all"};
+$("fonly").onclick=()=>{fo=!fo;$("fonly").setAttribute("aria-pressed",fo);$("fonly").textContent=fo?"Show full entries":"Formulas only";$("toggle").hidden=fo;go()};
 $("theme").onclick=()=>{const r=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)").matches;
   const cur=r.dataset.theme||(dark?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark"};
 go();
