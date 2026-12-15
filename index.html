@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kähler &amp; hyperkähler conjectures</title>
+<meta name="description" content="Searchable index of conjectures and theorems in Kähler and hyperkähler geometry, with formulas, proof routes and open obstructions.">
+<meta property="og:title" content="Kähler and hyperkähler conjectures">
+<meta property="og:description" content="Searchable index of conjectures in Kähler and hyperkähler geometry, with formulas and status.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%B7%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef2f1;--surface:#fbfcfb;--ink:#15222c;--muted:#54646f;--line:#cbd6d3;--accent:#2f3f9e;
+  --proved:#17695c;--partial:#9a6410;--open:#a2374a;--dis:#5b4a8a;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a20;--surface:#162630;--ink:#e6eeec;--muted:#93a6ad;--line:#2a3d47;--accent:#9fb0ff;
+  --proved:#5fd0b8;--partial:#e3b45a;--open:#f08a9c;--dis:#b9a6f0;}}
+:root[data-theme="dark"]{--bg:#0f1a20;--surface:#162630;--ink:#e6eeec;--muted:#93a6ad;--line:#2a3d47;--accent:#9fb0ff;
+  --proved:#5fd0b8;--partial:#e3b45a;--open:#f08a9c;--dis:#b9a6f0;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Newsreader",Georgia,"Times New Roman",serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;max-width:60ch}
+/* status ribbon: the one memorable element */
+.ribbon{display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--line);margin:0 0 8px}
+.ribbon span{display:block;transition:flex-grow .35s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted);margin-bottom:22px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.controls{display:grid;gap:12px;margin-bottom:18px}
+input[type=search]{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=search]:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.92rem;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.92rem;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.row button{font:inherit;font-size:.9rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:2px 0;text-decoration:underline}
+.item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px;margin-bottom:10px}
+.item summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline}
+.item summary::-webkit-details-marker{display:none}
+.item h2{margin:0;font-size:1.2rem;font-weight:600;line-height:1.25}
+.tag{font-size:.85rem;color:var(--c);font-weight:600;white-space:nowrap}
+.meta{grid-column:1/-1;color:var(--muted);font-size:.9rem}
+.body{padding:2px 16px 16px;max-width:70ch}
+.body p{margin:.5em 0}
+.body b{font-weight:600}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px}
+.foot{margin-top:28px;color:var(--muted);font-size:.88rem}
+.theme{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:3px 11px;cursor:pointer}
+@media (max-width:560px){.item summary{grid-template-columns:1fr}.theme{position:static;margin:0 0 10px}}
+.fm{overflow-x:auto;padding:4px 0;font-size:1.05rem}
+.fm math{font-size:1.1em}
+.rt{color:var(--muted);font-size:.95rem}
+.cp{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);border-radius:999px;color:var(--accent);padding:2px 11px;cursor:pointer;margin-top:4px}
+.pre{white-space:pre-wrap;font-size:.85rem}
+.why{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 18px;padding:0}
+.why summary{cursor:pointer;padding:12px 16px;font-weight:600}
+.why div{padding:0 16px 14px;max-width:72ch}
+.why p{margin:.5em 0}
+.why ul{margin:.3em 0 .6em;padding-left:1.2em}
+.why li{margin:.25em 0}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <button class="theme" id="theme" type="button">Toggle theme</button>
+  <h1>Kähler and hyperkähler conjectures</h1>
+  <p class="sub">A searchable index of what has been proved, what is partly known, and what is still open. Statuses reflect the literature as I know it; check the primary sources before citing.</p>
+  <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+  <div class="legend" id="legend"></div>
+  <details class="why"><summary>Why not solve these with quaternions or differentials?</summary><div>
+    <p>Both are already used, and they have been pushed about as far as they go.</p>
+    <p><b>Quaternions are in the definition.</b> A hyperkähler manifold has complex structures I, J, K with IJ = K, so it has a whole sphere of complex structures.</p>
+    <ul><li>Twistor space packages all of them into one complex manifold over P¹.</li>
+    <li>Hyperkähler rotation gave Verbitsky the global Torelli theorem.</li>
+    <li>Verbitsky’s so(4, b₂ − 2) action on cohomology gives the Fujiki relation and L<sup>n+1</sup> = 0 when q(L) = 0.</li>
+    <li>Hyperkähler quotients produce the noncompact examples.</li></ul>
+    <p>But this structure is local and linear. It does not classify global manifolds, so it cannot say whether a fifth deformation type exists.</p>
+    <p><b>Differentials already did the proved cases.</b> Calabi, Aubin–Yau, Chen–Donaldson–Sun and Chen–Cheng are PDE results, proved by a priori estimates on Monge–Ampère or cscK equations. That works only when the problem is a PDE whose solvability can be controlled.</p>
+    <p><b>The open cases are a different kind of difficulty.</b></p>
+    <ul><li>Classification (finiteness of types): there is no equation to estimate.</li>
+    <li>Algebraic cycles (Hodge, Tate, Beauville–Voisin): differential forms see cohomology but not which classes come from subvarieties.</li>
+    <li>YTD in general: the PDE side is essentially done. The gap is algebraic, from K-stability to properness.</li>
+    <li>SYZ: a PDE problem, but smooth fibrations fail to exist and the estimates break near singular fibres.</li></ul>
+    <p>New ideas do arrive from unexpected places, as P = W was proved with the decomposition theorem and Hilbert schemes. Each panel below says where quaternions or differentials enter.</p>
+  </div></details>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search by name, person or keyword" aria-label="Search conjectures">
+    <div class="chips" id="areas" role="group" aria-label="Filter by area"></div>
+    <div class="chips" id="stats" role="group" aria-label="Filter by status"></div>
+  </div>
+  <div class="row"><span id="count"></span><span><button id="toggle" type="button">Expand all</button> &nbsp; <button id="reset" type="button">Reset filters</button></span></div>
+  <div id="list"></div>
+  <p class="foot">Hyperkähler here means compact irreducible holomorphic symplectic unless noted. Proof routes and obstructions are one-line sketches written from memory, not full proofs. Formulas render as MathML in modern browsers.</p>
+</div>
+<script>
+const STAT={
+  proved:{label:"Proved",color:"var(--proved)"},
+  partial:{label:"Partly known",color:"var(--partial)"},
+  open:{label:"Open",color:"var(--open)"},
+  dis:{label:"Disproved or false as stated",color:"var(--dis)"}
+};
+const AREAS=["Kähler","Hyperkähler","Noncompact hyperkähler"];
+const D=[
+{n:"Calabi conjecture",a:0,s:"proved",y:"1978",p:"Yau",
+ st:"On a compact Kähler manifold, every closed real (1,1)-form representing 2π·c₁ is the Ricci form of a unique Kähler metric in a given Kähler class.",
+ note:"Consequence: c₁ = 0 gives Ricci-flat Kähler metrics (Calabi–Yau manifolds) in every Kähler class. Yau received the Fields Medal in 1982."},
+{n:"Kähler–Einstein metrics when c₁ < 0",a:0,s:"proved",y:"1976",p:"Aubin, Yau",
+ st:"A compact Kähler manifold with ample canonical bundle carries a unique Kähler–Einstein metric of negative scalar curvature.",
+ note:"Proved independently by Aubin and Yau using the complex Monge–Ampère equation."},
+{n:"Yau–Tian–Donaldson, Fano case",a:0,s:"proved",y:"2012–2015",p:"Chen–Donaldson–Sun, Tian",
+ st:"A Fano manifold admits a Kähler–Einstein metric if and only if it is K-polystable.",
+ note:"Several independent treatments exist, and the singular (Q-Fano) version is also known."},
+{n:"Yau–Tian–Donaldson, general polarized case",a:0,s:"partial",y:"ongoing",p:"Donaldson, Berman–Darvas–Lu, Chen–Cheng",
+ st:"A polarized manifold (X, L) admits a constant scalar curvature Kähler metric in c₁(L) if and only if it is (uniformly) K-stable.",
+ note:"The analytic side is largely settled: existence of cscK metrics is equivalent to properness of the K-energy (Chen–Cheng; Berman–Darvas–Lu). Showing that this matches algebraic uniform K-stability for all polarized manifolds remains open."},
+{n:"Kähler–Ricci flow and the analytic minimal model program",a:0,s:"partial",y:"2000s on",p:"Song–Tian, Tosatti, Guo and others",
+ st:"Finite-time singularities of the Kähler–Ricci flow should correspond to the divisorial contractions and flips of the minimal model program, and the flow should continue through them.",
+ note:"Established for many classes (surfaces, some threefolds, projective varieties of general type under hypotheses). The general statement is open."},
+{n:"Kodaira problem",a:0,s:"dis",y:"2004",p:"Voisin",
+ st:"Is every compact Kähler manifold a deformation of a projective manifold?",
+ note:"True for surfaces (Kodaira). False in dimension at least 4 (Voisin), even up to homotopy type. Dimension 3 is not settled as far as I know."},
+{n:"Hodge conjecture for compact Kähler manifolds",a:0,s:"dis",y:"2002",p:"Voisin",
+ st:"The Kähler analogue (Hodge classes are combinations of analytic cycle classes) is false in general.",
+ note:"Voisin built counterexamples using complex tori, so the projective hypothesis in the Hodge conjecture is essential. The projective Hodge conjecture itself remains open."},
+{n:"Finiteness of Calabi–Yau threefolds",a:0,s:"open",y:"—",p:"Yau",
+ st:"There are only finitely many diffeomorphism types of compact Calabi–Yau threefolds.",
+ note:"Known partial results include boundedness for elliptic or K3 fibred cases (Gross), but the general question is open."},
+{n:"Reid’s fantasy",a:0,s:"open",y:"1987",p:"Reid",
+ st:"The moduli spaces of Calabi–Yau threefolds are all connected through conifold transitions, possibly allowing non-Kähler (Moishezon) limits.",
+ note:"Related to the finiteness question above."},
+{n:"Strominger–Yau–Zaslow conjecture",a:0,s:"open",y:"1996",p:"Strominger, Yau, Zaslow",
+ st:"Mirror pairs of Calabi–Yau manifolds carry dual special Lagrangian torus fibrations near the large complex structure limit.",
+ note:"The Gross–Siebert algebraic program and Kontsevich–Soibelman’s non-archimedean approach give strong partial results. The full differential-geometric statement is open."},
+{n:"Beauville–Bogomolov decomposition",a:0,s:"proved",y:"1983",p:"Beauville, Bogomolov",
+ st:"A compact Kähler manifold with c₁ = 0 has a finite étale cover that is a product of a complex torus, strict Calabi–Yau manifolds and irreducible hyperkähler manifolds.",
+ note:"This is the reason irreducible hyperkähler manifolds are studied as a building block."},
+{n:"Finiteness of hyperkähler deformation types",a:1,s:"open",y:"—",p:"Beauville, Mukai and others",
+ st:"In each dimension there are finitely many deformation types of irreducible hyperkähler manifolds; are there any beyond the known examples?",
+ note:"Known types: K3^[n], generalized Kummer Kum_n, O’Grady’s OG6 and OG10. No fifth family is known. Finiteness is open."},
+{n:"Global Torelli for hyperkähler manifolds",a:1,s:"proved",y:"2009–2013",p:"Verbitsky, Markman",
+ st:"The period map is injective up to the action of a known finite-index group, so the Hodge structure on H² and the monodromy determine a hyperkähler manifold up to bimeromorphism.",
+ note:"Stated precisely via Markman’s monodromy group and Hodge isometries."},
+{n:"Lagrangian fibration conjecture",a:1,s:"partial",y:"2000s",p:"Matsushita, Huybrechts, Bayer–Macrì, Markman",
+ st:"A nef line bundle L with Beauville–Bogomolov square q(L) = 0 on an irreducible hyperkähler manifold is semiample and defines a Lagrangian fibration.",
+ note:"Known for the K3^[n] deformation type (Bayer–Macrì, Markman, Matsushita) and in further cases. Open in general."},
+{n:"Kawamata–Morrison cone conjecture",a:1,s:"proved",y:"2011–2015",p:"Markman, Amerik–Verbitsky",
+ st:"The movable cone of a hyperkähler manifold has a rational polyhedral fundamental domain for the action of birational automorphisms, and similarly for the nef cone.",
+ note:"The statement holds for all irreducible hyperkähler manifolds."},
+{n:"Beauville–Voisin conjecture",a:1,s:"partial",y:"2004",p:"Beauville, Voisin",
+ st:"The subring of the Chow ring generated by divisor classes and Chern classes injects into cohomology.",
+ note:"Known for K3 surfaces and some higher cases, including certain K3^[n] with small n. Open in general."},
+{n:"Hodge and Tate conjectures for hyperkähler manifolds",a:1,s:"partial",y:"—",p:"Charles, Markman, Floccari and others",
+ st:"Hodge classes on projective hyperkähler manifolds are algebraic (and the Tate analogue in positive characteristic).",
+ note:"Proved for several families and for products or deformations with special structure. Open in general."},
+{n:"P = W",a:2,s:"proved",y:"2022",p:"de Cataldo–Hausel–Migliorini, Maulik–Shen, Hausel–Mellit–Minets–Schiffmann",
+ st:"Under non-abelian Hodge theory, the perverse filtration on the cohomology of the Higgs bundle moduli space matches the weight filtration on the cohomology of the character variety.",
+ note:"Conjectured by de Cataldo–Hausel–Migliorini (who proved rank 2). Proved for all ranks by Maulik–Shen and independently Hausel–Mellit–Minets–Schiffmann."},
+{n:"Topological mirror symmetry for Higgs moduli",a:2,s:"partial",y:"2003 on",p:"Hausel–Thaddeus, Groechenig–Wyss–Ziegler, Maulik–Shen",
+ st:"Higgs moduli spaces for SL_n and PGL_n have matching stringy Hodge numbers, with a mirror relation on cohomology.",
+ note:"Proved for the Hodge numbers (Groechenig–Wyss–Ziegler, Maulik–Shen). The finer statements on cohomology rings are partly open."}
+];
+const F=[
+{t:[String.raw`(\omega+i\partial\bar\partial\varphi)^n=e^{F}\,\omega^n,\qquad \int_X e^{F}\omega^n=\int_X\omega^n`,String.raw`\mathrm{Ric}(\omega_\varphi)=\rho,\qquad \omega_\varphi=\omega+i\partial\bar\partial\varphi>0`],r:"Continuity method in a parameter t. Openness comes from invertibility of the linearized Laplacian. Closedness needs a priori C⁰ (Yau’s Moser iteration), C² (Calabi’s third-order estimate) and C^{2,α} (Evans–Krylov) bounds."},
+{t:[String.raw`(\omega+i\partial\bar\partial\varphi)^n=e^{\varphi+F}\omega^n,\qquad \mathrm{Ric}(\omega_\varphi)=-\omega_\varphi`],r:"Same continuity method. The extra φ term has a good sign, which makes the C⁰ estimate a maximum-principle argument, and there is no obstruction."},
+{t:[String.raw`\mathrm{Ric}(\omega)=\omega,\qquad (\omega+i\partial\bar\partial\varphi)^n=e^{h_\omega-\varphi}\omega^n`,String.raw`\mathrm{DF}(\mathcal X,\mathcal L)=\frac{a_1b_0-a_0b_1}{a_0^2},\quad \chi(X,L^k)=a_0k^n+a_1k^{n-1}+\cdots,\quad w_k=b_0k^{n+1}+b_1k^n+\cdots`],r:"Chen–Donaldson–Sun: continuity path of Kähler–Einstein metrics with cone angle β along an anticanonical divisor, Cheeger–Colding–Tian compactness, and a partial C⁰ estimate. Tian’s proof uses Bergman kernels. Sign conventions for DF vary."},
+{t:[String.raw`S(\omega)=\hat S,\qquad \hat S=n\,\frac{2\pi c_1(X)\cdot[\omega]^{n-1}}{[\omega]^n}`,String.raw`S(\omega_\varphi)=\mathrm{tr}_{\omega_\varphi}\mathrm{Ric}(\omega)-\Delta_{\omega_\varphi}\log\frac{\omega_\varphi^n}{\omega^n}`,String.raw`\frac{d}{dt}\mathcal M(\varphi_t)=-\int_X\dot\varphi_t\,\bigl(S(\omega_{\varphi_t})-\hat S\bigr)\,\omega_{\varphi_t}^n,\qquad \mathcal M(\varphi)\ge\varepsilon J(\varphi)-C`],r:"Analytic side: Darvas–Rubinstein show properness of the K-energy is equivalent to existence, and Chen–Cheng prove the a priori estimates for the fourth-order equation. What is missing is a proof that uniform K-stability implies properness for all polarized manifolds."},
+{t:[String.raw`\partial_t\omega_t=-\mathrm{Ric}(\omega_t),\qquad [\omega_t]=[\omega_0]-2\pi t\,c_1(X)`,String.raw`T=\sup\{t:[\omega_0]-2\pi t\,c_1(X)>0\},\qquad \partial_t\varphi=\log\frac{(\hat\omega_t+i\partial\bar\partial\varphi)^n}{\Omega},\ \ \chi=-\mathrm{Ric}(\Omega)`],r:"The flow exists exactly until the class leaves the Kähler cone (Tian–Zhang). The open part is to continue it through the singular time by a canonical limit that matches flips, which needs control of the singularity formation beyond contractions."},
+{t:[String.raw`X\ \text{projective}\iff\exists\,[\omega]\in H^{1,1}(X,\mathbb R)\cap H^2(X,\mathbb Q),\ \omega>0`],r:"There is no PDE here. Voisin’s examples (from memory, check the paper) use complex tori with special Hodge structure and show that no deformation, even up to homotopy, can be projective."},
+{t:[String.raw`\mathrm{Hdg}^k(X)=H^{2k}(X,\mathbb Q)\cap H^{k,k}(X)`,String.raw`\mathrm{Hdg}^k(X)\overset{?}{=}\mathrm{span}_{\mathbb Q}\{[Z]:Z\subset X,\ \mathrm{codim}\,Z=k\}`],r:"Voisin’s counterexample (from memory) is a Kähler version in which cycles are replaced by Chern classes of coherent analytic sheaves, built from complex tori carrying Hodge classes that generic tori do not make algebraic. The projective conjecture is untouched."},
+{t:[String.raw`\mu_X(D_1,D_2,D_3)=\int_X D_1D_2D_3,\qquad \chi(X)=2\bigl(h^{1,1}-h^{2,1}\bigr)`],r:"By Wall, a simply connected 6-manifold with torsion-free homology is determined by the rank of H², the cubic form μ and p₁. Finiteness would need an a priori bound on b₂, and none is known."},
+{t:[String.raw`\chi(\hat Y)=\chi(Y)+2k,\qquad h^{1,1}(\hat Y)=h^{1,1}(Y)+\delta,\quad h^{2,1}(\hat Y)=h^{2,1}(Y)-(k-\delta)`],r:"Here Y smooths a nodal Y₀ with k nodes, Ŷ is a small resolution, and δ is the number of relations among the exceptional curve classes. Clemens, Friedman and Reid set up transitions. Connectivity of the whole moduli web is the open part."},
+{t:[String.raw`\omega|_L=0,\qquad \mathrm{Im}\bigl(e^{-i\theta}\Omega\bigr)|_L=0`,String.raw`f:X\to B,\ f^{-1}(b)\cong T^n\ \text{sLag},\qquad X^\vee=\bigsqcup_{b\in B}H^1\bigl(f^{-1}(b),\mathbb R/\mathbb Z\bigr)`,String.raw`D^b\mathrm{Coh}(X)\simeq D^\pi\mathrm{Fuk}(X^\vee)`],r:"Gross–Siebert reconstruct X from a tropical affine manifold B and its Legendre dual, and Kontsevich–Soibelman work non-archimedean. The obstacle is that smooth special Lagrangian fibrations do not exist in general (Joyce), so the singular fibres need control."},
+{t:[String.raw`\tilde X\cong T\times\prod_iY_i\times\prod_jZ_j,\qquad \mathrm{Hol}=\prod_i SU(n_i)\times\prod_j Sp(m_j)`],r:"Yau gives Ricci-flat metrics, Cheeger–Gromoll and de Rham splitting give a product, and Berger’s holonomy classification identifies the factors."},
+{t:[String.raw`\int_X\alpha^{2n}=c_X\,q_X(\alpha)^n,\qquad c_{K3^{[n]}}=\frac{(2n)!}{n!\,2^n}`,String.raw`b_2(K3^{[n]})=23,\ b_2(\mathrm{Kum}_n)=7,\ b_2(\mathrm{OG6})=8,\ b_2(\mathrm{OG10})=24`,String.raw`\chi(X,L)=\binom{q(L)/2+n+1}{n}\quad(K3^{[n]}\text{ type},\ \dim X=2n)`],r:"Huybrechts’ Riemann–Roch constraints and Fujiki relations cut down candidates, but there is no classification method and no known fifth family."},
+{t:[String.raw`\Omega_\Lambda=\{[\sigma]\in\mathbb P(\Lambda\otimes\mathbb C):q(\sigma)=0,\ q(\sigma,\bar\sigma)>0\},\qquad \dim\Omega_\Lambda=b_2-2`,String.raw`P:\mathfrak M_\Lambda\to\Omega_\Lambda`],r:"Bogomolov–Tian–Todorov gives smooth moduli, Huybrechts proves surjectivity of P, and Verbitsky uses hyperkähler rotations and ergodic complex structures to identify the fibres as bimeromorphic classes. Markman describes the monodromy group."},
+{t:[String.raw`q(L)=0\ \Rightarrow\ L^{n+1}=0,\ L^n\neq0,\qquad \int_X L^{2n}=c_Xq(L)^n=0`,String.raw`f:X\to B,\ \dim B=n,\ L=f^*A,\ \text{general fibre an abelian variety}`],r:"Matsushita: a fibration forces Lagrangian abelian fibres (Arnold–Liouville). Existence is proved for K3^[n] type via Bridgeland wall-crossing (Bayer–Macrì) and Markman’s monodromy. The general case needs a new idea."},
+{t:[String.raw`\overline{\mathrm{Mov}}(X)=\bigcup_{f:X\dashrightarrow X'}f^*\overline{\mathrm{Nef}}(X')`,String.raw`\mathrm{Bir}(X)\curvearrowright\overline{\mathrm{Mov}}^{+}(X)\ \text{has a rational polyhedral fundamental domain}`],r:"Markman: Torelli plus arithmetic of the monodromy group, then Looijenga’s theorem on fundamental domains. Amerik–Verbitsky: the walls are e^⊥ for MBM classes e with q(e)<0."},
+{t:[String.raw`c_2(S)=24\,o_S\in\mathrm{CH}_0(S)\ \ (\text{K3}),\qquad R^*(X)=\langle D,\ c_i(X)\rangle\subset\mathrm{CH}^*(X)`,String.raw`\mathrm{cl}:R^*(X)\hookrightarrow H^*(X,\mathbb Q)`],r:"Known cases go through Chow–Künneth decompositions and Fourier transform arguments (Voisin, Shen–Vial). Beyond small n there is no general method."},
+{t:[String.raw`\mathrm{Hdg}^k(X)=\mathrm{span}_{\mathbb Q}\{[Z]\}`,String.raw`H^{2k}_{\text{ét}}(X_{\bar k},\mathbb Q_\ell(k))^{\mathrm{Gal}}=\mathrm{span}_{\mathbb Q_\ell}\{[Z]\}`],r:"Partial results reduce to K3 surfaces and use Kuga–Satake type constructions and Mukai’s relation between H² and abelian varieties. A uniform argument is missing."},
+{t:[String.raw`P_kH^*(M_{\mathrm{Dol}})=W_{2k}H^*(M_B)=W_{2k+1}H^*(M_B)`,String.raw`h:M_{\mathrm{Dol}}\to A=\bigoplus_{i=1}^nH^0(C,K_C^{\otimes i}),\qquad \dim M_{\mathrm{Dol}}=2\bigl(n^2(g-1)+1\bigr)`,String.raw`M_B=\Bigl\{(A_i,B_i)\in GL_n^{2g}:\ \prod_i[A_i,B_i]=1\Bigr\}/\!/GL_n`],r:"Maulik–Shen: the decomposition theorem for the Hitchin map plus cohomological χ-independence. Hausel–Mellit–Minets–Schiffmann: explicit computations with tautological classes via Hilbert schemes of C²."},
+{t:[String.raw`E_{st}\bigl(M^{SL_n}_{\mathrm{Dol}};u,v\bigr)=E_{st}\bigl(M^{PGL_n}_{\mathrm{Dol}},B;u,v\bigr)`],r:"Hausel–Thaddeus for n=2,3 by direct computation. Groechenig–Wyss–Ziegler via p-adic integration and Hitchin fibre duality, Maulik–Shen via endoscopic decomposition. Statements on full cohomology rings are further open."}
+];
+const W=[
+"Differentials solve this: Monge–Ampère with a priori estimates. Quaternions do not apply, since the manifold is only Kähler.",
+"Differentials solve this. The sign of the φ term makes the estimates easier than in the Calabi case.",
+"Differentials give the hard part (Cheeger–Colding–Tian analysis of limit spaces). The input that matches the theorem is algebraic, K-stability.",
+"The PDE side is essentially done. The gap is algebraic (K-stability to properness), and more estimates do not supply it.",
+"This is a differential flow, but the open part is continuing it through singularities in a way that matches birational surgeries.",
+"Neither applies. The obstruction is homotopy-theoretic and Hodge-theoretic, with no equation to estimate.",
+"Differential forms see Hodge classes but cannot tell which ones come from algebraic cycles or sheaves.",
+"This is classification, so there is no equation to solve. Quaternions do not apply to Calabi–Yau threefolds, which are SU(3) holonomy.",
+"Transitions are topological and algebraic, and neither tool is the natural language.",
+"The special Lagrangian equations are a PDE problem, but smooth fibrations fail to exist and the estimates break near singular fibres.",
+"Differentials already did it (Yau’s theorem). The quaternionic structure is the Sp(m) holonomy that appears in the decomposition.",
+"The quaternionic structure is the definition. It is local, so it does not decide whether a fifth deformation type exists. Verbitsky’s so(4, b₂ − 2) action constrains cohomology but does not exclude new types.",
+"Quaternions did most of the work here: hyperkähler rotation and twistor lines in Verbitsky’s proof.",
+"Quaternions give L^{n+1} = 0 (Verbitsky). Semiampleness needs enough sections, which comes from stability conditions on derived categories.",
+"The quaternionic input is already used through Torelli. The remaining work is lattice arithmetic and the monodromy group.",
+"Chow groups carry algebraic equivalence, which differential forms cannot detect.",
+"This is algebraic and arithmetic, with no differential-equation formulation known.",
+"The Higgs moduli space is hyperkähler, and its complex structures I and J give M_Dol and M_B. The proof used the decomposition theorem and Hilbert schemes, not more differential geometry.",
+"The proofs use p-adic integration and the decomposition theorem, not quaternionic or differential tools."
+];
+function mt(s){try{if(typeof katex!=="undefined")return katex.renderToString(s,{output:"mathml",displayMode:true,throwOnError:false})}catch(e){}return '<pre class="pre">'+esc(s)+'</pre>'}
+function fm(i){const f=F[i];if(!f)return"";const k=D[i].s==="proved"?"Proof route.":"Approach and obstruction.";
+  return '<p><b>Formulas.</b></p>'+f.t.map(t=>'<div class="fm">'+mt(t)+'</div>').join("")+'<p class="rt"><b>'+k+'</b> '+esc(f.r)+'</p><p class="rt"><b>Quaternions and differentials.</b> '+esc(W[i]||"")+'</p><button class="cp" type="button" data-i="'+i+'">Copy LaTeX</button>'}
+document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const s=F[b.dataset.i].t.join("\n\n");try{navigator.clipboard.writeText(s).then(()=>{b.textContent="Copied"},()=>{b.textContent="Copy blocked"})}catch(x){b.textContent="Copy blocked"}});
+const $=id=>document.getElementById(id);
+let area=null,stat=null,q="";
+function chip(txt,on,fn){const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=txt;b.setAttribute("aria-pressed",on);b.onclick=fn;return b}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function renderChips(){
+  const A=$("areas");A.replaceChildren(chip("All areas",area===null,()=>{area=null;go()}));
+  AREAS.forEach((t,i)=>A.append(chip(t,area===i,()=>{area=area===i?null:i;go()})));
+  const S=$("stats");S.replaceChildren(chip("Any status",stat===null,()=>{stat=null;go()}));
+  Object.keys(STAT).forEach(k=>S.append(chip(STAT[k].label,stat===k,()=>{stat=stat===k?null:k;go()})));
+}
+function filtered(){
+  const t=q.trim().toLowerCase();
+  return D.filter(d=>(area===null||d.a===area)&&(stat===null||d.s===stat)&&
+    (!t||(d.n+" "+d.p+" "+d.st+" "+d.note+" "+d.y).toLowerCase().includes(t)));
+}
+function go(){
+  renderChips();
+  const L=filtered(),list=$("list");list.replaceChildren();
+  $("count").textContent=L.length+" of "+D.length+" shown";
+  if(!L.length){const e=document.createElement("div");e.className="empty";e.textContent="Nothing matches. Clear the search or reset the filters.";list.append(e)}
+  L.forEach(d=>{
+    const el=document.createElement("details");el.className="item";el.style.setProperty("--c",STAT[d.s].color);
+    el.innerHTML='<summary><h2>'+esc(d.n)+'</h2><span class="tag">'+STAT[d.s].label+'</span><span class="meta">'+AREAS[d.a]+' · '+esc(d.p)+(d.y!=="—"?' · '+esc(d.y):'')+'</span></summary>'+
+      '<div class="body"><p><b>Statement.</b> '+esc(d.st)+'</p><p><b>Status.</b> '+esc(d.note)+'</p>'+fm(D.indexOf(d))+'</div>';
+    list.append(el);
+  });
+  const rb=$("ribbon");rb.replaceChildren();
+  Object.keys(STAT).forEach(k=>{const n=L.filter(d=>d.s===k).length;const s=document.createElement("span");s.style.flexGrow=n;s.style.background=STAT[k].color;rb.append(s)});
+  $("legend").innerHTML=Object.keys(STAT).map(k=>'<span><i style="background:'+STAT[k].color+'"></i>'+STAT[k].label+' '+L.filter(d=>d.s===k).length+'</span>').join("");
+}
+$("q").oninput=e=>{q=e.target.value;go()};
+$("reset").onclick=()=>{area=null;stat=null;q="";$("q").value="";go()};
+$("toggle").onclick=()=>{const ds=[...document.querySelectorAll("details.item")];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$("toggle").textContent=open?"Collapse all":"Expand all"};
+$("theme").onclick=()=>{const r=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur=r.dataset.theme||(dark?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark"};
+go();
+</script>
+</body>
+</html>
